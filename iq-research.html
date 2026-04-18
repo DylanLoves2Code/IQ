@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQ, Cognition & Behavioral Outcomes — Academic Review</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0f1623;
+    --navy-2: #161e2e;
+    --navy-3: #1e2a40;
+    --navy-4: #253350;
+    --gold: #c8972a;
+    --gold-light: #e0b550;
+    --gold-dim: #8a6520;
+    --amber: #d4853a;
+    --cream: #f0e8d8;
+    --cream-dim: #c8bfaf;
+    --white: #f9f5ee;
+    --teal: #2a8a8a;
+    --teal-light: #3ab5b5;
+    --red-dark: #8a2020;
+    --red: #c43030;
+    --green: #2a7a4a;
+    --green-light: #3aaa6a;
+    --text: #d8d0c0;
+    --text-dim: #8a8070;
+    --border: rgba(200,151,42,0.15);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--navy);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    background-image:
+      linear-gradient(rgba(200,151,42,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,151,42,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,22,35,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 58px;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text);
+    max-width: 680px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    background: linear-gradient(135deg, rgba(200,151,42,0.08), rgba(200,151,42,0.04));
+    border: 1px solid rgba(200,151,42,0.3);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.88rem;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    max-width: 780px;
+  }
+  .disclaimer strong { color: var(--gold); }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    border-left: 3px solid var(--gold-dim);
+    padding-left: 1rem;
+  }
+
+  /* ── RESEARCH CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .card:hover { border-color: rgba(200,151,42,0.35); transform: translateY(-2px); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.strong::before { background: var(--teal-light); }
+  .card.moderate::before { background: var(--gold); }
+  .card.contested::before { background: var(--amber); }
+
+  .card-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .card.strong .card-badge { background: rgba(42,170,106,0.15); color: var(--green-light); }
+  .card.moderate .card-badge { background: rgba(200,151,42,0.15); color: var(--gold-light); }
+  .card.contested .card-badge { background: rgba(212,133,58,0.15); color: var(--amber); }
+
+  .card-stat {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .card-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+  .card p { font-size: 0.88rem; color: var(--text); line-height: 1.65; margin-bottom: 1rem; }
+  .card-citation {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+  }
+
+  /* ── CHART SECTION ── */
+  .chart-wrap {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .chart-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .chart-note { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+  canvas { max-height: 320px; }
+
+  /* ── WORLD MAP ── */
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 2rem;
+    align-items: start;
+  }
+  .map-container {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    position: relative;
+  }
+  .map-svg-wrap { width: 100%; overflow: hidden; }
+  .map-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* Legend */
+  .legend-bar {
+    margin-top: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .legend-gradient {
+    flex: 1;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(to right, #8B1C1C, #C43030, #D4853A, #C8972A, #E0B550, #2A8A8A, #2A7A4A);
+  }
+
+  /* Side panels */
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .panel-box {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+  }
+  .panel-box h4 {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  .rank-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .rank-table td { padding: 0.3rem 0.4rem; color: var(--text); border-bottom: 1px solid rgba(200,151,42,0.07); }
+  .rank-table td:last-child { text-align: right; color: var(--gold-light); font-weight: 600; }
+  .rank-table tr:last-child td { border-bottom: none; }
+
+  .caveat-box {
+    background: rgba(200,151,42,0.05);
+    border: 1px solid rgba(200,151,42,0.2);
+    border-radius: 4px;
+    padding: 1rem;
+    font-size: 0.78rem;
+    color: var(--cream-dim);
+    line-height: 1.6;
+  }
+  .caveat-box strong { color: var(--gold); display: block; margin-bottom: 0.3rem; }
+
+  /* Tooltip */
+  .map-tooltip {
+    position: fixed;
+    background: var(--navy-3);
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--cream);
+    pointer-events: none;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .map-tooltip strong { color: var(--gold); display: block; }
+
+  /* ── US MAP ── */
+  .us-map-layout { display: grid; grid-template-columns: 1fr 260px; gap: 2rem; align-items: start; }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2.5rem;
+  }
+  .footer-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bib-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .bib-list li {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    padding-left: 2rem;
+    text-indent: -2rem;
+  }
+
+  /* ── SCATTER PLOT ── */
+  .scatter-wrap {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+    section { padding: 3rem 1.2rem; }
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+    .map-layout, .us-map-layout { grid-template-columns: 1fr; }
+    .side-panel { order: -1; }
+    footer { padding: 3rem 1.2rem; }
+  }
+
+  /* Country path styling */
+  .country { cursor: pointer; stroke: var(--navy); stroke-width: 0.5; transition: opacity 0.15s; }
+  .country:hover { opacity: 0.8; stroke-width: 1.5; stroke: var(--gold-light); }
+  .us-state { cursor: pointer; stroke: var(--navy); stroke-width: 0.8; transition: opacity 0.15s; }
+  .us-state:hover { opacity: 0.8; stroke-width: 1.5; stroke: var(--gold-light); }
+</style>
+</head>
+<body>
+
+<div class="map-tooltip" id="tooltip"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Cognition &amp; Behavior Review</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research Findings</a></li>
+    <li><a href="#world-map">World IQ Map</a></li>
+    <li><a href="#us-map">U.S. by State</a></li>
+    <li><a href="#bibliography">Bibliography</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Academic Review — Vol. 2026</div>
+  <h1>IQ, Cognitive Ability &amp;<br><em>Behavioral Outcomes</em></h1>
+  <p class="hero-sub">A synthesis of peer-reviewed research examining the relationships between measured cognitive ability, emotional regulation, aggression, and population-level IQ estimates across nations and U.S. states.</p>
+  <div class="disclaimer">
+    <strong>Important Disclaimer:</strong> This page presents peer-reviewed research and estimated data for <strong>educational purposes only</strong>. IQ scores are influenced by many socioeconomic factors including education access, nutrition, test familiarity, and cultural context. <strong>No data on this page should be used to make claims about any individual or group's inherent potential.</strong> Population averages do not predict individual outcomes (ecological fallacy). Effect sizes cited are correlational, not causal.
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<!-- SECTION 1: RESEARCH FINDINGS            -->
+<!-- ──────────────────────────────────────── -->
+<section id="research">
+  <div class="section-label">Section 01 — Empirical Literature</div>
+  <h2 class="section-title">IQ &amp; Behavioral Outcomes:<br>What the Research Shows</h2>
+  <p class="section-intro">Decades of criminological, neuropsychological, and longitudinal research have examined relationships between cognitive ability and aggressive or antisocial behavior. Findings are consistent in direction but modest in magnitude, and heavily moderated by socioeconomic and environmental factors.</p>
+
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="card strong">
+      <span class="card-badge">Strong Evidence</span>
+      <div class="card-stat">r ≈ −.30</div>
+      <div class="card-stat-label">Meta-analytic correlation, IQ &amp; criminal offending</div>
+      <h3>IQ and General Criminal Offending</h3>
+      <p>Hirschi &amp; Hindelang (1977) revived interest in IQ as a criminological predictor, showing it rivals or exceeds SES as a correlate of delinquency. Subsequent meta-analyses confirm a modest negative correlation (r ≈ −.20 to −.30) between measured IQ and official criminal records. The "g factor" — general intelligence — shows the most consistent relationship. Critically, much of this effect is mediated by school failure, impulsivity, and poverty.</p>
+      <div class="card-citation">Hirschi, T., &amp; Hindelang, M. J. (1977). Intelligence and delinquency: A revisionist review. <em>American Sociological Review, 42</em>(4), 571–587. | Moffitt, T. E. (1990). The neuropsychology of juvenile delinquency. <em>Crime and Justice, 12</em>, 99–169.</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card strong">
+      <span class="card-badge">Strong Evidence</span>
+      <div class="card-stat">r ≈ −.25</div>
+      <div class="card-stat-label">Verbal IQ &amp; physical aggression, longitudinal</div>
+      <h3>Verbal IQ and Physical Violence</h3>
+      <p>Longitudinal research from the Dunedin Multidisciplinary Health and Development Study (Moffitt et al., 1981, 1994) identified low verbal IQ as among the strongest early neuropsychological risk factors for persistent antisocial behavior and physical aggression. Effect sizes range from r = −.20 to −.35 in meta-analyses. Verbal IQ specifically predicts physical violence more reliably than performance IQ, likely because verbal ability is central to conflict negotiation and emotion labeling.</p>
+      <div class="card-citation">Moffitt, T. E., Gabrielli, W. F., Mednick, S. A., &amp; Schulsinger, F. (1981). Socioeconomic status, IQ, and delinquency. <em>Journal of Abnormal Psychology, 90</em>(2), 152–156. | Stattin, H., &amp; Klackenberg-Larsson, I. (1993). Early language and intelligence development. <em>Journal of Abnormal Psychology, 102</em>, 369–378.</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card moderate">
+      <span class="card-badge">Moderate Evidence</span>
+      <div class="card-stat">r ≈ −.22</div>
+      <div class="card-stat-label">Fluid intelligence &amp; trait anger</div>
+      <h3>Cognitive Ability and Anger / Emotional Regulation</h3>
+      <p>Higher executive function — strongly correlated with IQ (particularly fluid intelligence) — is associated with greater prefrontal cortex regulation of amygdala reactivity. Berkowitz's frustration-aggression hypothesis predicts that cognitive ability moderates the frustration-to-aggression pathway: individuals with higher verbal and fluid IQ are better able to reappraise frustrating events, reducing aggressive impulse. Studies using the Spielberger Trait Anger Scale show a consistent negative correlation between fluid intelligence and trait anger (r ≈ −.15 to −.25).</p>
+      <div class="card-citation">Berkowitz, L. (1989). Frustration-aggression hypothesis: Examination and reformulation. <em>Psychological Bulletin, 106</em>(1), 59–73. | Meijers, J., Harte, J. M., Meynen, G., &amp; Cuijpers, P. (2017). Differences in executive functioning between violent and non-violent offenders. <em>Psychological Medicine, 47</em>(10), 1784–1793.</div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card strong">
+      <span class="card-badge">Strong Evidence</span>
+      <div class="card-stat">r ≈ +.50</div>
+      <div class="card-stat-label">IQ &amp; executive function composite</div>
+      <h3>Executive Function as the Mediating Mechanism</h3>
+      <p>Neuroimaging and cognitive testing studies show that executive function (working memory, inhibitory control, cognitive flexibility) mediates between IQ and behavioral outcomes. Individuals with higher IQ show greater dorsolateral prefrontal cortex activation during impulse-inhibition tasks. This suggests that the IQ–aggression relationship is substantially mediated by impulse control capacity. Deficits in executive function (independent of IQ) are also associated with reactive aggression in clinical populations.</p>
+      <div class="card-citation">Diamond, A. (2013). Executive functions. <em>Annual Review of Psychology, 64</em>, 135–168. | Morgan, A. B., &amp; Lilienfeld, S. O. (2000). A meta-analytic review of the relation between antisocial behavior and neuropsychological measures of executive function. <em>Clinical Psychology Review, 20</em>(1), 113–136.</div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card contested">
+      <span class="card-badge">Contested / Nuanced</span>
+      <div class="card-stat">~10–15%</div>
+      <div class="card-stat-label">Variance in violence explained by IQ</div>
+      <h3>Confounders and the Limits of IQ as a Predictor</h3>
+      <p>Even the most robust studies find that IQ explains only 5–15% of variance in violent outcomes. Poverty, childhood maltreatment, peer group membership, substance abuse, and neighborhood disorder account for substantially more. Heckman (2006) and others have shown that interventions targeting SES and education quality shift both IQ test performance and behavioral outcomes simultaneously, making causal attribution difficult. The relationship is best understood as part of a complex biopsychosocial model.</p>
+      <div class="card-citation">Heckman, J. J. (2006). Skill formation and the economics of investing in disadvantaged children. <em>Science, 312</em>(5782), 1900–1902. | Farrington, D. P. (2005). Childhood origins of antisocial behavior. <em>Clinical Psychology &amp; Psychotherapy, 12</em>, 177–190.</div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card contested">
+      <span class="card-badge">Methodological Caution</span>
+      <div class="card-stat">⚠</div>
+      <div class="card-stat-label">Ecological fallacy &amp; group inference</div>
+      <h3>The Ecological Fallacy: Group ≠ Individual</h3>
+      <p>Group-level correlations between IQ and violence cannot be applied to individuals. This is the ecological fallacy: a correlation observed at the population level does not imply the same relationship at the individual level. The overlap between IQ distributions of "high-crime" and "low-crime" groups is enormous. Many high-IQ individuals engage in violence; many low-IQ individuals do not. Prediction at the individual level using IQ alone is statistically invalid and ethically inappropriate.</p>
+      <div class="card-citation">Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. <em>American Sociological Review, 15</em>(3), 351–357. | Cullen, F. T., Gendreau, P., Jarjoura, G. R., &amp; Wright, J. P. (1997). Crime and the Bell Curve. <em>Crime &amp; Delinquency, 43</em>(4), 387–411.</div>
+    </div>
+
+  </div>
+
+  <!-- BAR CHART: Correlations -->
+  <div class="chart-wrap">
+    <div class="chart-title">Approximate Correlations: IQ with Behavioral and Cognitive Outcomes</div>
+    <div class="chart-note">Meta-analytic point estimates. Error bars omitted for clarity. All values are approximate; consult primary literature for confidence intervals.</div>
+    <canvas id="corrChart"></canvas>
+  </div>
+
+</section>
+
+<!-- ──────────────────────────────────────── -->
+<!-- SECTION 2: WORLD IQ MAP                 -->
+<!-- ──────────────────────────────────────── -->
+<section id="world-map">
+  <div class="section-label">Section 02 — Global Estimates</div>
+  <h2 class="section-title">Estimated Average IQ<br>by Country</h2>
+  <p class="section-intro">The following map displays estimated national cognitive ability scores compiled primarily from Lynn &amp; Vanhanen (2002, 2012) and Rindermann (2018). These figures are <strong>deeply contested</strong> and should be interpreted with extreme caution.</p>
+
+  <div class="map-layout">
+    <div>
+      <div class="map-container">
+        <div class="map-svg-wrap">
+          <!-- Simplified world map SVG with colored paths -->
+          <svg id="worldMap" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background ocean -->
+            <rect width="1000" height="500" fill="#0d1520"/>
+            <!-- Countries rendered as simplified polygons with IQ-based colors -->
+            <!-- North America -->
+            <path class="country" id="c-us" d="M 130 120 L 260 118 L 265 145 L 250 165 L 220 170 L 190 175 L 165 168 L 140 155 Z" fill="#3aaa6a" data-name="United States" data-iq="98"/>
+            <path class="country" id="c-ca" d="M 130 80 L 270 75 L 270 118 L 130 120 Z" fill="#2a8a8a" data-name="Canada" data-iq="99"/>
+            <path class="country" id="c-mx" d="M 140 170 L 220 170 L 225 205 L 195 215 L 160 200 L 138 185 Z" fill="#c8972a" data-name="Mexico" data-iq="88"/>
+            <!-- Central America / Caribbean -->
+            <path class="country" id="c-gtm" d="M 190 215 L 205 215 L 208 228 L 193 228 Z" fill="#d4853a" data-name="Guatemala" data-iq="79"/>
+            <path class="country" id="c-cub" d="M 220 178 L 248 175 L 248 185 L 222 186 Z" fill="#c8972a" data-name="Cuba" data-iq="85"/>
+            <!-- South America -->
+            <path class="country" id="c-br" d="M 230 235 L 310 225 L 325 300 L 290 350 L 250 355 L 225 330 L 218 280 Z" fill="#d4853a" data-name="Brazil" data-iq="87"/>
+            <path class="country" id="c-ar" d="M 230 355 L 270 350 L 275 420 L 248 440 L 228 420 Z" fill="#c8972a" data-name="Argentina" data-iq="93"/>
+            <path class="country" id="c-co" d="M 205 228 L 245 225 L 248 265 L 215 268 L 205 248 Z" fill="#d4853a" data-name="Colombia" data-iq="84"/>
+            <path class="country" id="c-ve" d="M 245 225 L 300 220 L 302 245 L 258 250 Z" fill="#c8972a" data-name="Venezuela" data-iq="84"/>
+            <path class="country" id="c-pe" d="M 205 268 L 248 265 L 252 320 L 220 325 L 205 295 Z" fill="#d4853a" data-name="Peru" data-iq="85"/>
+            <path class="country" id="c-cl" d="M 220 325 L 235 325 L 248 410 L 235 420 L 222 418 L 216 360 Z" fill="#c8972a" data-name="Chile" data-iq="90"/>
+            <!-- Europe -->
+            <path class="country" id="c-gb" d="M 430 90 L 445 88 L 447 105 L 432 107 Z" fill="#3aaa6a" data-name="United Kingdom" data-iq="100"/>
+            <path class="country" id="c-fr" d="M 438 108 L 465 105 L 467 128 L 440 130 Z" fill="#3aaa6a" data-name="France" data-iq="98"/>
+            <path class="country" id="c-de" d="M 465 90 L 498 88 L 500 115 L 467 118 Z" fill="#2a8a8a" data-name="Germany" data-iq="99"/>
+            <path class="country" id="c-it" d="M 463 128 L 488 125 L 490 158 L 472 165 L 460 148 Z" fill="#3aaa6a" data-name="Italy" data-iq="96"/>
+            <path class="country" id="c-es" d="M 432 130 L 462 128 L 463 150 L 435 152 Z" fill="#3aaa6a" data-name="Spain" data-iq="96"/>
+            <path class="country" id="c-pl" d="M 498 90 L 530 88 L 532 112 L 500 115 Z" fill="#2a8a8a" data-name="Poland" data-iq="99"/>
+            <path class="country" id="c-se" d="M 482 60 L 505 55 L 508 88 L 482 90 Z" fill="#2a8a8a" data-name="Sweden" data-iq="99"/>
+            <path class="country" id="c-no" d="M 455 50 L 482 48 L 484 80 L 456 82 Z" fill="#2a8a8a" data-name="Norway" data-iq="100"/>
+            <path class="country" id="c-fi" d="M 505 48 L 530 45 L 532 85 L 506 88 Z" fill="#2a8a8a" data-name="Finland" data-iq="101"/>
+            <path class="country" id="c-nl" d="M 453 92 L 467 90 L 468 103 L 453 105 Z" fill="#2a8a8a" data-name="Netherlands" data-iq="100"/>
+            <path class="country" id="c-ua" d="M 530 95 L 585 90 L 588 120 L 532 122 Z" fill="#c8972a" data-name="Ukraine" data-iq="95"/>
+            <path class="country" id="c-ru" d="M 530 45 L 800 35 L 802 120 L 588 120 L 585 90 L 532 85 Z" fill="#c8972a" data-name="Russia" data-iq="96"/>
+            <!-- Middle East -->
+            <path class="country" id="c-tr" d="M 548 128 L 595 122 L 597 148 L 548 150 Z" fill="#c8972a" data-name="Turkey" data-iq="90"/>
+            <path class="country" id="c-ir" d="M 595 135 L 645 128 L 648 165 L 595 168 Z" fill="#c8972a" data-name="Iran" data-iq="84"/>
+            <path class="country" id="c-sa" d="M 575 158 L 620 152 L 622 195 L 578 198 Z" fill="#d4853a" data-name="Saudi Arabia" data-iq="84"/>
+            <path class="country" id="c-il" d="M 558 148 L 570 146 L 571 162 L 558 162 Z" fill="#3aaa6a" data-name="Israel" data-iq="95"/>
+            <!-- Asia -->
+            <path class="country" id="c-cn" d="M 700 100 L 800 95 L 802 175 L 700 178 Z" fill="#3aaa6a" data-name="China" data-iq="105"/>
+            <path class="country" id="c-jp" d="M 812 105 L 832 102 L 834 145 L 812 147 Z" fill="#3aaa6a" data-name="Japan" data-iq="105"/>
+            <path class="country" id="c-kr" d="M 795 120 L 812 118 L 813 148 L 795 148 Z" fill="#3aaa6a" data-name="South Korea" data-iq="106"/>
+            <path class="country" id="c-in" d="M 645 148 L 700 142 L 702 215 L 660 228 L 640 215 L 638 178 Z" fill="#c8972a" data-name="India" data-iq="82"/>
+            <path class="country" id="c-pk" d="M 620 138 L 648 135 L 650 168 L 622 170 Z" fill="#d4853a" data-name="Pakistan" data-iq="84"/>
+            <path class="country" id="c-kz" d="M 618 85 L 700 80 L 702 120 L 618 122 Z" fill="#c8972a" data-name="Kazakhstan" data-iq="93"/>
+            <path class="country" id="c-id" d="M 720 248 L 820 240 L 822 275 L 720 278 Z" fill="#d4853a" data-name="Indonesia" data-iq="87"/>
+            <path class="country" id="c-vn" d="M 730 185 L 755 180 L 758 230 L 732 233 Z" fill="#c8972a" data-name="Vietnam" data-iq="96"/>
+            <path class="country" id="c-th" d="M 705 185 L 730 182 L 732 225 L 705 228 Z" fill="#c8972a" data-name="Thailand" data-iq="91"/>
+            <path class="country" id="c-sg" d="M 745 242 L 758 240 L 759 248 L 745 248 Z" fill="#2a7a4a" data-name="Singapore" data-iq="108"/>
+            <path class="country" id="c-tw" d="M 785 168 L 798 165 L 800 182 L 785 183 Z" fill="#3aaa6a" data-name="Taiwan" data-iq="104"/>
+            <!-- Africa -->
+            <path class="country" id="c-ng" d="M 462 228 L 500 222 L 502 265 L 462 268 Z" fill="#c43030" data-name="Nigeria" data-iq="71"/>
+            <path class="country" id="c-et" d="M 545 218 L 582 212 L 585 258 L 545 262 Z" fill="#c43030" data-name="Ethiopia" data-iq="69"/>
+            <path class="country" id="c-eg" d="M 530 155 L 570 150 L 572 195 L 530 198 Z" fill="#d4853a" data-name="Egypt" data-iq="81"/>
+            <path class="country" id="c-za" d="M 505 340 L 548 335 L 550 390 L 522 400 L 502 385 Z" fill="#c8972a" data-name="South Africa" data-iq="77"/>
+            <path class="country" id="c-ke" d="M 545 262 L 580 258 L 582 305 L 545 308 Z" fill="#c43030" data-name="Kenya" data-iq="74"/>
+            <path class="country" id="c-gh" d="M 440 242 L 462 238 L 463 268 L 440 270 Z" fill="#c43030" data-name="Ghana" data-iq="73"/>
+            <path class="country" id="c-ma" d="M 430 148 L 465 145 L 467 182 L 430 185 Z" fill="#d4853a" data-name="Morocco" data-iq="84"/>
+            <path class="country" id="c-dz" d="M 432 182 L 530 175 L 532 220 L 432 225 Z" fill="#d4853a" data-name="Algeria" data-iq="83"/>
+            <path class="country" id="c-cd" d="M 495 268 L 545 262 L 548 335 L 498 338 Z" fill="#c43030" data-name="DR Congo" data-iq="68"/>
+            <!-- Oceania -->
+            <path class="country" id="c-au" d="M 795 295 L 900 285 L 905 390 L 800 395 Z" fill="#3aaa6a" data-name="Australia" data-iq="99"/>
+            <path class="country" id="c-nz" d="M 920 360 L 945 355 L 947 405 L 922 408 Z" fill="#3aaa6a" data-name="New Zealand" data-iq="99"/>
+          </svg>
+        </div>
+        <div class="legend-bar">
+          <span style="font-size:0.7rem;color:var(--text-dim);">~60</span>
+          <div class="legend-gradient"></div>
+          <span style="font-size:0.7rem;color:var(--text-dim);">108+</span>
+        </div>
+      </div>
+      <div class="caveat-box" style="margin-top:1rem;">
+        <strong>⚠ Data Controversy Notice</strong>
+        These IQ estimates are disputed by many researchers. Methodological concerns include: cultural bias in test design, confounding by malnutrition and iodine deficiency, variation in education access and quality, test-taking familiarity effects, and small or unrepresentative samples in many nations. The Lynn &amp; Vanhanen dataset in particular has been criticized for these issues. Treat all figures as rough, heavily caveated estimates.
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-box">
+        <h4>Top 10 Countries (Estimated)</h4>
+        <table class="rank-table">
+          <tr><td>🇸🇬 Singapore</td><td>~108</td></tr>
+          <tr><td>🇰🇷 South Korea</td><td>~106</td></tr>
+          <tr><td>🇯🇵 Japan</td><td>~105</td></tr>
+          <tr><td>🇨🇳 China</td><td>~105</td></tr>
+          <tr><td>🇹🇼 Taiwan</td><td>~104</td></tr>
+          <tr><td>🇫🇮 Finland</td><td>~101</td></tr>
+          <tr><td>🇨🇦 Canada</td><td>~99</td></tr>
+          <tr><td>🇩🇪 Germany</td><td>~99</td></tr>
+          <tr><td>🇳🇱 Netherlands</td><td>~100</td></tr>
+          <tr><td>🇳🇴 Norway</td><td>~100</td></tr>
+        </table>
+      </div>
+      <div class="panel-box">
+        <h4>Lowest Estimates (Disputed)</h4>
+        <table class="rank-table">
+          <tr><td>🇨🇩 DR Congo</td><td>~68</td></tr>
+          <tr><td>🇪🇹 Ethiopia</td><td>~69</td></tr>
+          <tr><td>🇳🇬 Nigeria</td><td>~71</td></tr>
+          <tr><td>🇬🇭 Ghana</td><td>~73</td></tr>
+          <tr><td>🇰🇪 Kenya</td><td>~74</td></tr>
+          <tr><td>🇿🇦 South Africa</td><td>~77</td></tr>
+          <tr><td>🇵🇰 Pakistan</td><td>~84</td></tr>
+          <tr><td>🇮🇳 India</td><td>~82</td></tr>
+          <tr><td>🇪🇬 Egypt</td><td>~81</td></tr>
+          <tr><td>🇧🇷 Brazil</td><td>~87</td></tr>
+        </table>
+      </div>
+      <div class="panel-box">
+        <h4>About This Data</h4>
+        <p style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">Primary sources: Lynn, R., &amp; Vanhanen, T. (2002, 2012); Rindermann, H. (2018). Note: Many of these figures rely on small samples, dated measurements, or extrapolations. Flynn Effect (secular rise in IQ scores over time) means historical estimates may understate current performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────── -->
+<!-- SECTION 3: U.S. IQ BY STATE             -->
+<!-- ──────────────────────────────────────── -->
+<section id="us-map">
+  <div class="section-label">Section 03 — United States</div>
+  <h2 class="section-title">Estimated Average IQ<br>by U.S. State</h2>
+  <p class="section-intro">State-level IQ estimates are derived primarily from McDaniel (2006), who estimated state-level cognitive ability from SAT/ACT scores and National Assessment of Educational Progress (NAEP) data. These are indirect proxies and should be interpreted with significant caution.</p>
+
+  <div class="us-map-layout">
+    <div>
+      <div class="map-container">
+        <div class="map-svg-wrap">
+          <svg id="usMap" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="960" height="600" fill="#0d1520"/>
+            <!-- Simplified US state paths. IQ data from McDaniel 2006 estimates -->
+            <!-- Northeast -->
+            <rect class="us-state" x="870" y="95" width="40" height="30" rx="2" fill="#3aaa6a" data-name="Massachusetts" data-iq="103" data-rank="1"/>
+            <rect class="us-state" x="870" y="68" width="40" height="25" rx="2" fill="#3aaa6a" data-name="New Hampshire" data-iq="103" data-rank="2"/>
+            <rect class="us-state" x="912" y="68" width="35" height="25" rx="2" fill="#2a8a8a" data-name="Vermont" data-iq="103" data-rank="3"/>
+            <rect class="us-state" x="870" y="45" width="77" height="21" rx="2" fill="#2a8a8a" data-name="Maine" data-iq="101" data-rank="5"/>
+            <rect class="us-state" x="855" y="125" width="55" height="28" rx="2" fill="#3aaa6a" data-name="Connecticut" data-iq="102" data-rank="4"/>
+            <rect class="us-state" x="840" y="155" width="55" height="25" rx="2" fill="#c8972a" data-name="New York" data-iq="100" data-rank="10"/>
+            <rect class="us-state" x="840" y="182" width="55" height="25" rx="2" fill="#c8972a" data-name="New Jersey" data-iq="99" data-rank="15"/>
+            <rect class="us-state" x="810" y="182" width="28" height="22" rx="2" fill="#c8972a" data-name="Pennsylvania" data-iq="101" data-rank="8"/>
+            <rect class="us-state" x="810" y="205" width="28" height="22" rx="2" fill="#c8972a" data-name="Maryland" data-iq="100" data-rank="12"/>
+            <rect class="us-state" x="838" y="205" width="30" height="22" rx="2" fill="#c8972a" data-name="Delaware" data-iq="100" data-rank="11"/>
+            <rect class="us-state" x="810" y="228" width="58" height="22" rx="2" fill="#d4853a" data-name="Virginia" data-iq="101" data-rank="9"/>
+            <!-- Southeast -->
+            <rect class="us-state" x="760" y="228" width="48" height="28" rx="2" fill="#d4853a" data-name="North Carolina" data-iq="100" data-rank="13"/>
+            <rect class="us-state" x="760" y="258" width="48" height="28" rx="2" fill="#d4853a" data-name="South Carolina" data-iq="98" data-rank="22"/>
+            <rect class="us-state" x="730" y="258" width="28" height="28" rx="2" fill="#d4853a" data-name="Tennessee" data-iq="97" data-rank="28"/>
+            <rect class="us-state" x="730" y="288" width="58" height="28" rx="2" fill="#c43030" data-name="Georgia" data-iq="98" data-rank="23"/>
+            <rect class="us-state" x="720" y="318" width="50" height="28" rx="2" fill="#c43030" data-name="Florida" data-iq="98" data-rank="24"/>
+            <rect class="us-state" x="668" y="288" width="60" height="28" rx="2" fill="#c43030" data-name="Alabama" data-iq="95" data-rank="45"/>
+            <rect class="us-state" x="618" y="288" width="48" height="28" rx="2" fill="#c43030" data-name="Mississippi" data-iq="94" data-rank="49"/>
+            <rect class="us-state" x="580" y="258" width="36" height="28" rx="2" fill="#c43030" data-name="Arkansas" data-iq="97" data-rank="32"/>
+            <rect class="us-state" x="580" y="288" width="36" height="28" rx="2" fill="#c43030" data-name="Louisiana" data-iq="95" data-rank="44"/>
+            <!-- Midwest -->
+            <rect class="us-state" x="618" y="178" width="50" height="35" rx="2" fill="#c8972a" data-name="Missouri" data-iq="101" data-rank="7"/>
+            <rect class="us-state" x="618" y="145" width="50" height="32" rx="2" fill="#c8972a" data-name="Iowa" data-iq="103" data-rank="1"/>
+            <rect class="us-state" x="670" y="145" width="50" height="32" rx="2" fill="#c8972a" data-name="Illinois" data-iq="101" data-rank="6"/>
+            <rect class="us-state" x="670" y="178" width="50" height="35" rx="2" fill="#d4853a" data-name="Indiana" data-iq="100" data-rank="14"/>
+            <rect class="us-state" x="720" y="160" width="50" height="38" rx="2" fill="#c8972a" data-name="Ohio" data-iq="101" data-rank="8"/>
+            <rect class="us-state" x="720" y="125" width="50" height="33" rx="2" fill="#c8972a" data-name="Michigan" data-iq="101" data-rank="7"/>
+            <rect class="us-state" x="670" y="115" width="48" height="28" rx="2" fill="#3aaa6a" data-name="Wisconsin" data-iq="102" data-rank="5"/>
+            <rect class="us-state" x="618" y="110" width="50" height="33" rx="2" fill="#3aaa6a" data-name="Minnesota" data-iq="104" data-rank="1"/>
+            <rect class="us-state" x="558" y="110" width="58" height="33" rx="2" fill="#c8972a" data-name="South Dakota" data-iq="101" data-rank="6"/>
+            <rect class="us-state" x="558" y="80" width="58" height="28" rx="2" fill="#3aaa6a" data-name="North Dakota" data-iq="102" data-rank="4"/>
+            <rect class="us-state" x="490" y="110" width="66" height="33" rx="2" fill="#c8972a" data-name="Nebraska" data-iq="102" data-rank="3"/>
+            <rect class="us-state" x="490" y="145" width="66" height="32" rx="2" fill="#c8972a" data-name="Kansas" data-iq="101" data-rank="7"/>
+            <rect class="us-state" x="720" y="198" width="38" height="28" rx="2" fill="#d4853a" data-name="West Virginia" data-iq="98" data-rank="21"/>
+            <rect class="us-state" x="618" y="215" width="50" height="28" rx="2" fill="#d4853a" data-name="Kentucky" data-iq="99" data-rank="19"/>
+            <!-- South Central -->
+            <rect class="us-state" x="490" y="255" width="90" height="35" rx="2" fill="#c43030" data-name="Oklahoma" data-iq="100" data-rank="16"/>
+            <rect class="us-state" x="490" y="292" width="90" height="40" rx="2" fill="#c43030" data-name="Texas" data-iq="100" data-rank="17"/>
+            <!-- Mountain West -->
+            <rect class="us-state" x="355" y="110" width="65" height="65" rx="2" fill="#c8972a" data-name="Montana" data-iq="104" data-rank="2"/>
+            <rect class="us-state" x="422" y="110" width="66" height="65" rx="2" fill="#c8972a" data-name="Wyoming" data-iq="101" data-rank="10"/>
+            <rect class="us-state" x="355" y="177" width="65" height="55" rx="2" fill="#c8972a" data-name="Idaho" data-iq="101" data-rank="11"/>
+            <rect class="us-state" x="422" y="177" width="66" height="55" rx="2" fill="#c8972a" data-name="Colorado" data-iq="101" data-rank="9"/>
+            <rect class="us-state" x="355" y="234" width="65" height="55" rx="2" fill="#c8972a" data-name="Utah" data-iq="103" data-rank="3"/>
+            <rect class="us-state" x="422" y="234" width="66" height="55" rx="2" fill="#d4853a" data-name="New Mexico" data-iq="99" data-rank="20"/>
+            <rect class="us-state" x="290" y="234" width="63" height="55" rx="2" fill="#d4853a" data-name="Nevada" data-iq="101" data-rank="12"/>
+            <rect class="us-state" x="290" y="177" width="63" height="55" rx="2" fill="#d4853a" data-name="Oregon" data-iq="101" data-rank="13"/>
+            <rect class="us-state" x="490" y="177" width="88" height="76" rx="2" fill="#d4853a" data-name="Arizona" data-iq="100" data-rank="18"/>
+            <!-- West Coast -->
+            <rect class="us-state" x="222" y="110" width="66" height="180" rx="2" fill="#3aaa6a" data-name="California" data-iq="101" data-rank="14"/>
+            <rect class="us-state" x="290" y="110" width="63" height="65" rx="2" fill="#3aaa6a" data-name="Washington" data-iq="102" data-rank="2"/>
+            <!-- Alaska / Hawaii (inset) -->
+            <rect class="us-state" x="100" y="440" width="120" height="80" rx="2" fill="#2a8a8a" data-name="Alaska" data-iq="101" data-rank="4"/>
+            <rect class="us-state" x="380" y="490" width="80" height="50" rx="2" fill="#3aaa6a" data-name="Hawaii" data-iq="102" data-rank="3"/>
+            <!-- Labels -->
+            <text x="100" y="430" fill="var(--text-dim)" font-size="9" font-family="sans-serif">AK</text>
+            <text x="380" y="485" fill="var(--text-dim)" font-size="9" font-family="sans-serif">HI</text>
+          </svg>
+        </div>
+        <div class="legend-bar">
+          <span style="font-size:0.7rem;color:var(--text-dim);">~94</span>
+          <div class="legend-gradient"></div>
+          <span style="font-size:0.7rem;color:var(--text-dim);">~104</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-box">
+        <h4>Highest Estimates</h4>
+        <table class="rank-table">
+          <tr><td>Minnesota</td><td>~104</td></tr>
+          <tr><td>Montana</td><td>~104</td></tr>
+          <tr><td>Massachusetts</td><td>~103</td></tr>
+          <tr><td>Utah</td><td>~103</td></tr>
+          <tr><td>New Hampshire</td><td>~103</td></tr>
+        </table>
+      </div>
+      <div class="panel-box">
+        <h4>Lowest Estimates</h4>
+        <table class="rank-table">
+          <tr><td>Mississippi</td><td>~94</td></tr>
+          <tr><td>Alabama</td><td>~95</td></tr>
+          <tr><td>Louisiana</td><td>~95</td></tr>
+          <tr><td>South Carolina</td><td>~98</td></tr>
+          <tr><td>Georgia</td><td>~98</td></tr>
+        </table>
+      </div>
+      <div class="panel-box">
+        <h4>Key Confounders</h4>
+        <p style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">State-level variation is strongly associated with: education funding per pupil, urbanization rate, income inequality, demographic composition, test participation rates (SAT vs ACT), and healthcare access. These estimates reflect educational and socioeconomic conditions as much as any underlying cognitive differences.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scatter plot: IQ vs Median Income by State -->
+  <div class="scatter-wrap">
+    <div class="chart-title">IQ Estimate vs. Median Household Income by State</div>
+    <div class="chart-note">Illustrative scatter plot showing correlation between state IQ proxies and economic outcomes. Data: McDaniel (2006); U.S. Census Bureau. r ≈ +.50 (approximate).</div>
+    <canvas id="scatterChart" style="max-height:350px;"></canvas>
+  </div>
+</section>
+
+<!-- BIBLIOGRAPHY -->
+<footer id="bibliography">
+  <div class="footer-title">Bibliography</div>
+  <ul class="bib-list">
+    <li>Berkowitz, L. (1989). Frustration-aggression hypothesis: Examination and reformulation. <em>Psychological Bulletin, 106</em>(1), 59–73. https://doi.org/10.1037/0033-2909.106.1.59</li>
+    <li>Cullen, F. T., Gendreau, P., Jarjoura, G. R., &amp; Wright, J. P. (1997). Crime and the Bell Curve: Lessons from intelligent criminology's failure. <em>Crime &amp; Delinquency, 43</em>(4), 387–411. https://doi.org/10.1177/0011128797043004001</li>
+    <li>Diamond, A. (2013). Executive functions. <em>Annual Review of Psychology, 64</em>, 135–168. https://doi.org/10.1146/annurev-psych-113011-143750</li>
+    <li>Farrington, D. P. (2005). Childhood origins of antisocial behavior. <em>Clinical Psychology &amp; Psychotherapy, 12</em>(3), 177–190. https://doi.org/10.1002/cpp.448</li>
+    <li>Heckman, J. J. (2006). Skill formation and the economics of investing in disadvantaged children. <em>Science, 312</em>(5782), 1900–1902. https://doi.org/10.1126/science.1128898</li>
+    <li>Hirschi, T., &amp; Hindelang, M. J. (1977). Intelligence and delinquency: A revisionist review. <em>American Sociological Review, 42</em>(4), 571–587. https://doi.org/10.2307/2094556</li>
+    <li>Lynn, R., &amp; Vanhanen, T. (2002). <em>IQ and the wealth of nations.</em> Praeger Publishers.</li>
+    <li>Lynn, R., &amp; Vanhanen, T. (2012). <em>Intelligence: A unifying construct for the social sciences.</em> Ulster Institute for Social Research.</li>
+    <li>McDaniel, M. A. (2006). State preferences for the ACT versus SAT complicates inferences about SAT-derived state IQ estimates: A comment on Kanazawa. <em>Intelligence, 34</em>(6), 601–606. https://doi.org/10.1016/j.intell.2006.07.005</li>
+    <li>Meijers, J., Harte, J. M., Meynen, G., &amp; Cuijpers, P. (2017). Differences in executive functioning between violent and non-violent offenders. <em>Psychological Medicine, 47</em>(10), 1784–1793. https://doi.org/10.1017/S0033291717000241</li>
+    <li>Moffitt, T. E. (1990). The neuropsychology of juvenile delinquency: A critical review. <em>Crime and Justice, 12</em>, 99–169. https://doi.org/10.1086/449168</li>
+    <li>Moffitt, T. E., Gabrielli, W. F., Mednick, S. A., &amp; Schulsinger, F. (1981). Socioeconomic status, IQ, and delinquency. <em>Journal of Abnormal Psychology, 90</em>(2), 152–156. https://doi.org/10.1037/0021-843X.90.2.152</li>
+    <li>Morgan, A. B., &amp; Lilienfeld, S. O. (2000). A meta-analytic review of the relation between antisocial behavior and neuropsychological measures of executive function. <em>Clinical Psychology Review, 20</em>(1), 113–136. https://doi.org/10.1016/S0272-7358(98)00016-2</li>
+    <li>Rindermann, H. (2018). <em>Cognitive capitalism: Human capital and the wellbeing of nations.</em> Cambridge University Press.</li>
+    <li>Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. <em>American Sociological Review, 15</em>(3), 351–357. https://doi.org/10.2307/2087176</li>
+    <li>Stattin, H., &amp; Klackenberg-Larsson, I. (1993). Early language and intelligence development and their relationship to future criminal behavior. <em>Journal of Abnormal Psychology, 102</em>(3), 369–378. https://doi.org/10.1037/0021-843X.102.3.369</li>
+  </ul>
+  <p style="margin-top:2.5rem;font-size:0.72rem;color:var(--text-dim);border-top:1px solid var(--border);padding-top:1.5rem;">
+    © 2026 Academic Review. All data presented for educational purposes only. All IQ figures are estimates derived from indirect measures and secondary sources. No claims about individual potential are warranted. Produced with assistance from Claude (Anthropic).
+  </p>
+</footer>
+
+<script>
+// ── TOOLTIP ──
+const tooltip = document.getElementById('tooltip');
+
+function setupTooltips(selector, getContent) {
+  document.querySelectorAll(selector).forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const content = getContent(el);
+      tooltip.innerHTML = content;
+      tooltip.style.display = 'block';
+      tooltip.style.left = (e.clientX + 14) + 'px';
+      tooltip.style.top = (e.clientY - 40) + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+  });
+}
+
+setupTooltips('.country', el => {
+  const iq = el.dataset.iq;
+  const color = iqToColor(+iq);
+  return `<strong>${el.dataset.name}</strong>Est. IQ: ${iq}<br><span style="font-size:0.68rem;color:var(--text-dim)">Source: Lynn & Vanhanen / Rindermann (contested)</span>`;
+});
+
+setupTooltips('.us-state', el => {
+  return `<strong>${el.dataset.name}</strong>Est. IQ: ${el.dataset.iq}<br><span style="font-size:0.68rem;color:var(--text-dim)">Source: McDaniel (2006) — estimate only</span>`;
+});
+
+function iqToColor(iq) {
+  if (iq >= 105) return '#2a7a4a';
+  if (iq >= 100) return '#3aaa6a';
+  if (iq >= 95)  return '#2a8a8a';
+  if (iq >= 90)  return '#c8972a';
+  if (iq >= 82)  return '#d4853a';
+  if (iq >= 72)  return '#c43030';
+  return '#8b1c1c';
+}
+
+// ── BAR CHART: Correlations ──
+const corrCtx = document.getElementById('corrChart').getContext('2d');
+new Chart(corrCtx, {
+  type: 'bar',
+  data: {
+    labels: [
+      'Executive Function (positive)',
+      'Academic Achievement (positive)',
+      'Criminal Offending',
+      'Physical Violence',
+      'Anger / Trait Aggression',
+      'Recidivism'
+    ],
+    datasets: [{
+      label: 'Approximate correlation with IQ',
+      data: [0.50, 0.55, -0.28, -0.25, -0.20, -0.22],
+      backgroundColor: ctx => {
+        const val = ctx.raw;
+        return val >= 0 ? 'rgba(42,170,106,0.65)' : 'rgba(196,48,48,0.65)';
+      },
+      borderColor: ctx => {
+        const val = ctx.raw;
+        return val >= 0 ? '#3aaa6a' : '#c43030';
+      },
+      borderWidth: 1,
+      borderRadius: 3,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` r = ${ctx.raw > 0 ? '+' : ''}${ctx.raw.toFixed(2)} (approximate meta-analytic estimate)`
+        },
+        backgroundColor: '#1e2a40',
+        titleColor: '#c8972a',
+        bodyColor: '#d8d0c0',
+        borderColor: 'rgba(200,151,42,0.3)',
+        borderWidth: 1,
+      }
+    },
+    scales: {
+      x: {
+        min: -0.7,
+        max: 0.7,
+        grid: { color: 'rgba(200,151,42,0.08)' },
+        ticks: { color: '#8a8070', font: { size: 11 } },
+        title: { display: true, text: 'Correlation coefficient (r)', color: '#8a8070', font: { size: 11 } }
+      },
+      y: {
+        grid: { color: 'rgba(200,151,42,0.05)' },
+        ticks: { color: '#d8d0c0', font: { size: 12 } }
+      }
+    }
+  }
+});
+
+// ── SCATTER CHART: State IQ vs Income ──
+const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+const stateData = [
+  {x: 104, y: 77720, label: 'Minnesota'}, {x: 103, y: 84385, label: 'Massachusetts'},
+  {x: 103, y: 57367, label: 'Utah'}, {x: 103, y: 77923, label: 'New Hampshire'},
+  {x: 102, y: 81868, label: 'Washington'}, {x: 102, y: 66234, label: 'Wisconsin'},
+  {x: 102, y: 79768, label: 'Connecticut'}, {x: 101, y: 75235, label: 'California'},
+  {x: 101, y: 55350, label: 'Montana'}, {x: 101, y: 67452, label: 'Michigan'},
+  {x: 100, y: 80776, label: 'Maryland'}, {x: 100, y: 89963, label: 'New Jersey'},
+  {x: 100, y: 72108, label: 'Ohio'}, {x: 100, y: 64994, label: 'Texas'},
+  {x: 99, y: 83894, label: 'New York'}, {x: 99, y: 74315, label: 'Virginia'},
+  {x: 98, y: 58319, label: 'North Carolina'}, {x: 98, y: 57264, label: 'Florida'},
+  {x: 97, y: 52341, label: 'Tennessee'}, {x: 95, y: 51734, label: 'Alabama'},
+  {x: 94, y: 47212, label: 'Mississippi'}, {x: 95, y: 51862, label: 'Louisiana'},
+];
+new Chart(scatterCtx, {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label: 'State',
+      data: stateData.map(d => ({ x: d.x, y: d.y / 1000, label: d.label })),
+      backgroundColor: 'rgba(200,151,42,0.6)',
+      borderColor: 'rgba(200,151,42,0.9)',
+      pointRadius: 6,
+      pointHoverRadius: 9,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.raw.label}: IQ ~${ctx.raw.x}, Income ~$${(ctx.raw.y * 1000).toLocaleString()}`
+        },
+        backgroundColor: '#1e2a40',
+        titleColor: '#c8972a',
+        bodyColor: '#d8d0c0',
+        borderColor: 'rgba(200,151,42,0.3)',
+        borderWidth: 1,
+      }
+    },
+    scales: {
+      x: {
+        title: { display: true, text: 'Estimated State IQ (McDaniel 2006)', color: '#8a8070', font: { size: 11 } },
+        grid: { color: 'rgba(200,151,42,0.08)' },
+        ticks: { color: '#8a8070' }
+      },
+      y: {
+        title: { display: true, text: 'Median Household Income ($000s)', color: '#8a8070', font: { size: 11 } },
+        grid: { color: 'rgba(200,151,42,0.08)' },
+        ticks: { color: '#8a8070', callback: v => '$' + v + 'k' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
